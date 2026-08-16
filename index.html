@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kevins Reifenservice | Reifenwechsel Saarland</title>
-    <meta name="description" content="Ihr professioneller Reifenservice in Völklingen. Zuverlässiger Reifenwechsel, Reifenreparatur, Mobiler Vor-Ort-Service und B2B-Konditionen.">
+    <meta name="description" content="Ihr professioneller Reifenservice in Völklingen. Reifenwechsel, Reifenreparatur, Mobiler Service und Sonntags-Notdienst.">
     <style>
         /* CSS Reset und Basis-Styling */
         :root {
             --primary-black: #000000;
             --vivid-green: #00CC66;
             --pure-white: #ffffff;
+            --alert-red: #cc0000;
             
             --primary-color: var(--primary-black);
             --accent-color: var(--vivid-green);
@@ -169,11 +170,17 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
+            position: relative;
         }
         
         .card.premium {
             border-top: 5px solid var(--primary-color);
             background: #f0fff5; 
+        }
+
+        .card.emergency {
+            border-top: 5px solid var(--alert-red);
+            background: #fff5f5; 
         }
         
         .card:hover {
@@ -182,16 +189,55 @@
         }
         
         .card h3 {
-            margin-bottom: 1.2rem;
+            margin-bottom: 0.5rem;
             color: var(--primary-color);
             font-size: 1.5rem;
             text-transform: uppercase;
+        }
+
+        .price-tag {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin: 0.5rem 0 1.5rem 0;
+        }
+
+        .price-tag span {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: normal;
+            color: #666;
+            margin-top: -5px;
+        }
+
+        .card.premium .price-tag {
+            color: #008a45; 
+        }
+
+        .card.emergency .price-tag {
+            color: var(--alert-red); 
         }
         
         .card.premium h3 {
             color: #008a45; 
         }
+
+        .card.emergency h3 {
+            color: var(--alert-red); 
+        }
         
+        /* Hervorhebung für den Mehrfach-Rabatt */
+        .discount-badge {
+            background-color: var(--primary-color);
+            color: var(--pure-white);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
         /* Formular Styling */
         .booking-container {
             max-width: 700px;
@@ -203,6 +249,17 @@
             border-top: 5px solid var(--accent-color);
         }
         
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-row .form-group {
+            margin-bottom: 0;
+            flex: 1;
+        }
+
         .form-group {
             margin-bottom: 1.5rem;
             text-align: left;
@@ -287,6 +344,7 @@
             .logo-img { height: 50px; }
             #services, #booking-section { padding: 4rem 0; }
             .booking-container { padding: 2rem 1.5rem; }
+            .form-row { flex-direction: column; gap: 1.5rem; }
         }
     </style>
 </head>
@@ -307,7 +365,7 @@
     <section id="hero">
         <div class="container">
             <h1>Ihr Reifenwechsel im Saarland</h1>
-            <p>Professionell, flexibel und digital buchbar. Ihr Experte in Völklingen für saisonalen Radwechsel – bei uns oder direkt bei Ihnen vor Ort.</p>
+            <p>Professionell, flexibel und digital buchbar. Ihr Experte in Völklingen für regulären Service, mobile Einsätze und unseren Sonntags-Notdienst.</p>
             <a href="#services" class="btn" style="margin-right: 15px;">Leistungen</a>
             <a href="#booking-section" class="btn" style="background: var(--pure-white); color: var(--primary-color);">Termin anfragen</a>
         </div>
@@ -318,29 +376,39 @@
         <div class="grid">
             <div class="card">
                 <h3>Saisonaler Radwechsel</h3>
+                <div class="price-tag">35 € <span>(inkl. mobiler Anfahrt im Basis-Umkreis*)</span></div>
                 <p>Fachgerechtes und zügiges Umstecken von Sommer- und Winterrädern, inklusive der sorgfältigen Überprüfung von Profiltiefe und Reifendruck.</p>
             </div>
             <div class="card">
                 <h3>Reifenreparatur</h3>
+                <div class="price-tag">25 € <span>(inkl. mobiler Anfahrt im Basis-Umkreis*)</span></div>
                 <p>Zuverlässige und professionelle Instandsetzung von beschädigten Reifen. Wir prüfen den Schaden und machen Ihren Reifen schnell wieder sicher für die Straße.</p>
             </div>
             <div class="card">
                 <h3>Fahrzeugdiagnose</h3>
+                <div class="price-tag">25 € <span>(Auslesen & Löschen)</span></div>
                 <p>Dank moderner Diagnosetechnik lesen wir den Fehlerspeicher Ihres Fahrzeugs aus und lokalisieren elektronische Störungen präzise und zuverlässig.</p>
             </div>
             
             <div class="card premium">
                 <h3>Mobiler Vor-Ort-Service</h3>
-                <p><strong>Wir kommen zu Ihnen!</strong> Ob bequem bei Ihnen zu Hause auf der Einfahrt oder während Sie arbeiten auf dem Firmenparkplatz. Sparen Sie sich Wartezeiten und Anfahrtswege.</p>
+                <div class="price-tag">* Basis-Umkreis <span>Kostenfrei bis 10 km um Völklingen</span></div>
+                <p><strong>Wir kommen zu Ihnen!</strong> Ob bequem bei Ihnen zu Hause oder während Sie arbeiten auf dem Firmenparkplatz.</p>
+                <div class="discount-badge">Tipp: Rabatt bei mehreren Autos am gleichen Standort!</div>
             </div>
             <div class="card premium">
                 <h3>Firmenkunden & B2B</h3>
-                <p><strong>Exklusive Konditionen für Ihren Fuhrpark.</strong> Maßgeschneiderte Betreuung für Firmenwagenflotten direkt bei Ihnen vor Ort. Optimieren Sie Ihre Standzeiten zu attraktiven B2B-Preisen.</p>
+                <div class="price-tag">Auf Anfrage <span>Maßgeschneiderte Flottenpreise</span></div>
+                <p><strong>Exklusive Konditionen für Ihren Fuhrpark.</strong> Maßgeschneiderte Betreuung für Firmenwagenflotten direkt bei Ihnen vor Ort. Optimieren Sie Ihre Standzeiten.</p>
+            </div>
+            <div class="card emergency">
+                <h3>Sonntags-Notdienst</h3>
+                <div class="price-tag">+ 40 € <span>Pauschale zzgl. Leistungspreis</span></div>
+                <p><strong>Reifenpanne am Wochenende?</strong> Wir bieten einen exklusiven Notdienst an Sonntagen. Senden Sie uns eine Notfall-Anfrage – wir prüfen umgehend unsere Kapazitäten.</p>
             </div>
         </div>
     </section>
 
-    <!-- NEUE FORMULAR SEKTION -->
     <section id="booking-section" style="background: var(--bg-color);">
         <div class="container">
             <h2 class="section-title">Online Terminanfrage</h2>
@@ -353,26 +421,32 @@
                         <input type="text" id="name" class="form-control" required placeholder="Max Mustermann">
                     </div>
                     
-                    <div class="form-group">
-                        <label for="service">Gewünschte Leistung *</label>
-                        <select id="service" class="form-control" required>
-                            <option value="" disabled selected>Bitte wählen...</option>
-                            <option value="Saisonaler Radwechsel (Werkstatt)">Saisonaler Radwechsel (in der Werkstatt)</option>
-                            <option value="Mobiler Vor-Ort-Service">Mobiler Vor-Ort-Service (Wir kommen zu Ihnen)</option>
-                            <option value="Reifenreparatur">Reifenreparatur</option>
-                            <option value="Fahrzeugdiagnose">Fahrzeugdiagnose</option>
-                            <option value="B2B / Firmenflotte">B2B / Firmenflotte</option>
-                        </select>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="service">Gewünschte Leistung *</label>
+                            <select id="service" class="form-control" required>
+                                <option value="" disabled selected>Bitte wählen...</option>
+                                <option value="Saisonaler Radwechsel (35€)">Saisonaler Radwechsel (35 €)</option>
+                                <option value="Reifenreparatur (25€)">Reifenreparatur (25 €)</option>
+                                <option value="Fahrzeugdiagnose (25€)">Fahrzeugdiagnose (25 €)</option>
+                                <option value="B2B / Firmenflotte (Auf Anfrage)">B2B / Firmenflotte (Angebot)</option>
+                                <option value="🚨 Sonntags-Notdienst / Akuthilfe">🚨 Sonntags-Notdienst (+40€ Pauschale)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex: 0.4;">
+                            <label for="carCount">Fahrzeuge</label>
+                            <input type="number" id="carCount" class="form-control" value="1" min="1" required>
+                        </div>
                     </div>
                     
                     <div class="form-group">
-                        <label for="date">Wunschtermin</label>
+                        <label for="date">Wunschtermin (Bei Notfall leer lassen)</label>
                         <input type="date" id="date" class="form-control">
                     </div>
                     
                     <div class="form-group">
-                        <label for="message">Fahrzeugdaten & Adresse (bei mobilem Service)</label>
-                        <textarea id="message" class="form-control" placeholder="Fahrzeugmodell, Reifengröße oder Adresse für den mobilen Service..."></textarea>
+                        <label for="message">Fahrzeugdaten & Adresse (WICHTIG für mobile Anfahrt)</label>
+                        <textarea id="message" class="form-control" placeholder="Fahrzeugmodell, Reifengröße und exakte Adresse für unseren Vor-Ort-Service..."></textarea>
                     </div>
                     
                     <button type="submit" class="btn btn-whatsapp" style="width: 100%; justify-content: center; font-size: 1.1rem; margin-top: 10px;">
@@ -387,7 +461,7 @@
         <div class="container" style="max-width: 800px; margin: auto; text-align: center;">
             <h2 class="section-title">Über die Werkstatt & Den Mobilen Service</h2>
             <p style="font-size: 1.1rem; line-height: 1.8;">
-                Wir kombinieren handwerkliche Präzision mit maximaler Flexibilität für unsere Kunden. Ausgestattet mit professionellem Werkstatt-Equipment gewährleisten wir einen Service auf höchstem Niveau – ganz gleich, ob Sie uns in Völklingen besuchen oder unseren mobilen Service anfordern.
+                Wir kombinieren handwerkliche Präzision mit maximaler Flexibilität für unsere Kunden. Ausgestattet mit professionellem Werkstatt-Equipment gewährleisten wir einen Service auf höchstem Niveau – ganz gleich, ob Sie uns in Völklingen besuchen, unseren mobilen Service anfordern oder uns sonntags im Notfall kontaktieren.
             </p>
         </div>
     </section>
@@ -398,7 +472,7 @@
             <div class="contact-info">
                 <p><strong>Kevins Reifenservice</strong></p>
                 <p>Stationär in Völklingen & Mobil im gesamten Saarland</p>
-                <p style="margin-top: 15px; font-size: 1rem; color: #ccc;">Termine ausschließlich nach vorheriger digitaler Vereinbarung.</p>
+                <p style="margin-top: 15px; font-size: 1rem; color: #ccc;">Termine nach Vereinbarung. Sonntags-Notdienst nach Kapazität verfügbar.</p>
             </div>
             <a href="https://wa.me/4915100000000" class="btn btn-whatsapp" target="_blank" style="display: inline-block; margin-top: 10px;">
                 Direktnachricht senden
@@ -411,8 +485,8 @@
             <img src="image_0.png" alt="Kevins Reifenservice Logo" class="footer-logo">
             <p>&copy; 2026 Kevins Reifenservice. Alle Rechte vorbehalten.</p>
             <div style="margin-top: 10px;">
-                <a href="#">Impressum</a>
-                <a href="#">Datenschutz</a>
+                <a href="impressum.html">Impressum</a>
+                <a href="datenschutz.html">Datenschutz</a>
             </div>
         </div>
     </footer>
@@ -420,34 +494,38 @@
     <!-- JavaScript für die WhatsApp-Integration -->
     <script>
         function sendToWhatsApp(event) {
-            event.preventDefault(); // Verhindert das Neuladen der Seite
+            event.preventDefault(); 
             
-            // Daten aus dem Formular auslesen
             const name = document.getElementById('name').value;
             const service = document.getElementById('service').value;
+            const carCount = document.getElementById('carCount').value;
             const date = document.getElementById('date').value;
             const message = document.getElementById('message').value;
             
-            // Nachricht zusammenbauen
-            let whatsappText = `*Neue Online-Terminanfrage*
+            let whatsappText = `*Neue Terminanfrage über Website*
 
 `;
+            
+            if(service.includes('Notdienst')) {
+                whatsappText = `🚨 *ACHTUNG: NOTFALL-ANFRAGE* 🚨
+
+`;
+            }
+            
             whatsappText += `*Name:* ${name}
 `;
             whatsappText += `*Leistung:* ${service}
+`;
+            whatsappText += `*Anzahl der Fahrzeuge:* ${carCount}
 `;
             if(date) whatsappText += `*Wunschtermin:* ${date}
 `;
             if(message) whatsappText += `*Details/Adresse:* ${message}
 `;
             
-            // Text für die URL codieren
             const encodedText = encodeURIComponent(whatsappText);
+            const whatsappNumber = "4915100000000"; 
             
-            // Ihre WhatsApp-Nummer (HIER ANPASSEN: Ländercode + Nummer ohne Null)
-            const whatsappNumber = "+4915560611986"; 
-            
-            // WhatsApp Web oder App öffnen
             window.open(`https://wa.me/${whatsappNumber}?text=${encodedText}`, '_blank');
         }
     </script>
