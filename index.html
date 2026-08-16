@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kevins Reifenservice | Reifenwechsel Saarland</title>
-    <meta name="description" content="Ihr professioneller Reifenservice in Völklingen, Saarland. Zuverlässiger Reifenwechsel und professionelle Reifenreparatur.">
+    <meta name="description" content="Ihr professioneller Reifenservice in Völklingen. Zuverlässiger Reifenwechsel, Reifenreparatur, Mobiler Vor-Ort-Service und B2B-Konditionen.">
     <style>
         /* CSS Reset und Basis-Styling */
         :root {
@@ -89,6 +89,7 @@
             transition: background 0.3s ease, transform 0.2s ease;
             text-transform: uppercase;
             border: none;
+            cursor: pointer;
         }
         
         .btn:hover {
@@ -165,6 +166,14 @@
             text-align: center;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             border-top: 5px solid var(--accent-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        
+        .card.premium {
+            border-top: 5px solid var(--primary-color);
+            background: #f0fff5; 
         }
         
         .card:hover {
@@ -177,6 +186,53 @@
             color: var(--primary-color);
             font-size: 1.5rem;
             text-transform: uppercase;
+        }
+        
+        .card.premium h3 {
+            color: #008a45; 
+        }
+        
+        /* Formular Styling */
+        .booking-container {
+            max-width: 700px;
+            margin: auto;
+            background: var(--pure-white);
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--accent-color);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 5px rgba(0,204,102,0.3);
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
         }
         
         /* Kontakt Section */
@@ -229,7 +285,8 @@
             .header-flex { flex-direction: column; gap: 10px; padding: 1rem 0; }
             .logo-text { font-size: 1.4rem; }
             .logo-img { height: 50px; }
-            #services { padding: 4rem 0; }
+            #services, #booking-section { padding: 4rem 0; }
+            .booking-container { padding: 2rem 1.5rem; }
         }
     </style>
 </head>
@@ -241,8 +298,8 @@
                 <img src="image_0.png" alt="Kevins Reifenservice Logo - Tireman Character" class="logo-img">
                 <span class="logo-text">Kevins Reifenservice</span>
             </a>
-            <a href="https://wa.me/4915100000000" class="btn btn-whatsapp" target="_blank">
-                WhatsApp-Termin
+            <a href="#booking-section" class="btn">
+                Online Termin
             </a>
         </div>
     </header>
@@ -250,9 +307,9 @@
     <section id="hero">
         <div class="container">
             <h1>Ihr Reifenwechsel im Saarland</h1>
-            <p>Professionell, sicher und digital buchbar. Ihr Experte in Völklingen für den saisonalen Radwechsel und Reifenreparaturen.</p>
+            <p>Professionell, flexibel und digital buchbar. Ihr Experte in Völklingen für saisonalen Radwechsel – bei uns oder direkt bei Ihnen vor Ort.</p>
             <a href="#services" class="btn" style="margin-right: 15px;">Leistungen</a>
-            <a href="https://wa.me/4915100000000" class="btn btn-whatsapp" target="_blank" style="margin-top: 15px; background: #25D366; color: white;">Jetzt Termin vereinbaren</a>
+            <a href="#booking-section" class="btn" style="background: var(--pure-white); color: var(--primary-color);">Termin anfragen</a>
         </div>
     </section>
 
@@ -271,16 +328,66 @@
                 <h3>Fahrzeugdiagnose</h3>
                 <p>Dank moderner Diagnosetechnik lesen wir den Fehlerspeicher Ihres Fahrzeugs aus und lokalisieren elektronische Störungen präzise und zuverlässig.</p>
             </div>
+            
+            <div class="card premium">
+                <h3>Mobiler Vor-Ort-Service</h3>
+                <p><strong>Wir kommen zu Ihnen!</strong> Ob bequem bei Ihnen zu Hause auf der Einfahrt oder während Sie arbeiten auf dem Firmenparkplatz. Sparen Sie sich Wartezeiten und Anfahrtswege.</p>
+            </div>
+            <div class="card premium">
+                <h3>Firmenkunden & B2B</h3>
+                <p><strong>Exklusive Konditionen für Ihren Fuhrpark.</strong> Maßgeschneiderte Betreuung für Firmenwagenflotten direkt bei Ihnen vor Ort. Optimieren Sie Ihre Standzeiten zu attraktiven B2B-Preisen.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEUE FORMULAR SEKTION -->
+    <section id="booking-section" style="background: var(--bg-color);">
+        <div class="container">
+            <h2 class="section-title">Online Terminanfrage</h2>
+            <div class="booking-container">
+                <p style="text-align: center; margin-bottom: 2rem;">Füllen Sie das Formular aus, um eine schnelle Anfrage an unser Dispatch-System zu senden. Wir melden uns umgehend bei Ihnen.</p>
+                
+                <form id="bookingForm" onsubmit="sendToWhatsApp(event)">
+                    <div class="form-group">
+                        <label for="name">Ihr Name / Firmenname *</label>
+                        <input type="text" id="name" class="form-control" required placeholder="Max Mustermann">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Gewünschte Leistung *</label>
+                        <select id="service" class="form-control" required>
+                            <option value="" disabled selected>Bitte wählen...</option>
+                            <option value="Saisonaler Radwechsel (Werkstatt)">Saisonaler Radwechsel (in der Werkstatt)</option>
+                            <option value="Mobiler Vor-Ort-Service">Mobiler Vor-Ort-Service (Wir kommen zu Ihnen)</option>
+                            <option value="Reifenreparatur">Reifenreparatur</option>
+                            <option value="Fahrzeugdiagnose">Fahrzeugdiagnose</option>
+                            <option value="B2B / Firmenflotte">B2B / Firmenflotte</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Wunschtermin</label>
+                        <input type="date" id="date" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Fahrzeugdaten & Adresse (bei mobilem Service)</label>
+                        <textarea id="message" class="form-control" placeholder="Fahrzeugmodell, Reifengröße oder Adresse für den mobilen Service..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-whatsapp" style="width: 100%; justify-content: center; font-size: 1.1rem; margin-top: 10px;">
+                        Anfrage via WhatsApp senden
+                    </button>
+                </form>
+            </div>
         </div>
     </section>
 
     <section id="about" style="background: var(--pure-white);">
         <div class="container" style="max-width: 800px; margin: auto; text-align: center;">
-            <h2 class="section-title">Über die Werkstatt</h2>
+            <h2 class="section-title">Über die Werkstatt & Den Mobilen Service</h2>
             <p style="font-size: 1.1rem; line-height: 1.8;">
-                Wir kombinieren handwerkliche Präzision mit modernster digitaler Verwaltung. Ausgestattet mit hochwertigem Werkstatt-Equipment, vom professionellen Drehmomentschlüssel bis zur computergesteuerten Systemdiagnose, gewährleisten wir einen Service auf höchstem Niveau. 
-                <br><br>
-                Unser innovatives Dispatch-System ermöglicht es Ihnen, Terminanfragen unkompliziert und in Echtzeit über WhatsApp abzuwickeln.
+                Wir kombinieren handwerkliche Präzision mit maximaler Flexibilität für unsere Kunden. Ausgestattet mit professionellem Werkstatt-Equipment gewährleisten wir einen Service auf höchstem Niveau – ganz gleich, ob Sie uns in Völklingen besuchen oder unseren mobilen Service anfordern.
             </p>
         </div>
     </section>
@@ -290,7 +397,7 @@
             <h2 class="section-title">Standort & Kontakt</h2>
             <div class="contact-info">
                 <p><strong>Kevins Reifenservice</strong></p>
-                <p>Völklingen, Saarland</p>
+                <p>Stationär in Völklingen & Mobil im gesamten Saarland</p>
                 <p style="margin-top: 15px; font-size: 1rem; color: #ccc;">Termine ausschließlich nach vorheriger digitaler Vereinbarung.</p>
             </div>
             <a href="https://wa.me/4915100000000" class="btn btn-whatsapp" target="_blank" style="display: inline-block; margin-top: 10px;">
@@ -310,5 +417,39 @@
         </div>
     </footer>
 
+    <!-- JavaScript für die WhatsApp-Integration -->
+    <script>
+        function sendToWhatsApp(event) {
+            event.preventDefault(); // Verhindert das Neuladen der Seite
+            
+            // Daten aus dem Formular auslesen
+            const name = document.getElementById('name').value;
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('date').value;
+            const message = document.getElementById('message').value;
+            
+            // Nachricht zusammenbauen
+            let whatsappText = `*Neue Online-Terminanfrage*
+
+`;
+            whatsappText += `*Name:* ${name}
+`;
+            whatsappText += `*Leistung:* ${service}
+`;
+            if(date) whatsappText += `*Wunschtermin:* ${date}
+`;
+            if(message) whatsappText += `*Details/Adresse:* ${message}
+`;
+            
+            // Text für die URL codieren
+            const encodedText = encodeURIComponent(whatsappText);
+            
+            // Ihre WhatsApp-Nummer (HIER ANPASSEN: Ländercode + Nummer ohne Null)
+            const whatsappNumber = "+4915560611986"; 
+            
+            // WhatsApp Web oder App öffnen
+            window.open(`https://wa.me/${whatsappNumber}?text=${encodedText}`, '_blank');
+        }
+    </script>
 </body>
 </html>
