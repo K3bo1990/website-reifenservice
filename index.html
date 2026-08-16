@@ -4,20 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kevins Reifenservice | Reifenwechsel Saarland</title>
-    <meta name="description" content="Ihr professioneller Reifenservice in Völklingen, Saarland. Zuverlässiger Reifenwechsel, Auswuchten und Montage.">
+    <meta name="description" content="Ihr professioneller Reifenservice in Völklingen, Saarland. Zuverlässiger Reifenwechsel und professionelle Reifenreparatur.">
     <style>
         /* CSS Reset und Basis-Styling */
         :root {
-            /* Definierte Farben basierend auf dem Logo */
-            --primary-black: #000000; /* Tiefe Schwarze Linien */
-            --vivid-green: #00CC66;   /* Lebendige Grüne Uniform */
+            --primary-black: #000000;
+            --vivid-green: #00CC66;
             --pure-white: #ffffff;
             
-            /* Zuordnung der Farben */
             --primary-color: var(--primary-black);
             --accent-color: var(--vivid-green);
             --text-color: #333333;
-            --bg-color: #f9fafb; /* Etwas wärmeres Grau */
+            --bg-color: #f9fafb;
         }
         
         * {
@@ -38,7 +36,7 @@
         header {
             background: var(--primary-color);
             color: var(--pure-white);
-            padding: 0.5rem 0; /* Schlankerer Header */
+            padding: 0.5rem 0;
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -58,7 +56,6 @@
             align-items: center;
         }
         
-        /* Neuer Logo-Container */
         .logo-container {
             display: flex;
             align-items: center;
@@ -68,7 +65,7 @@
         }
         
         .logo-img {
-            height: 60px; /* Schlankeres Logo-Bild */
+            height: 60px;
             width: auto;
             display: block;
         }
@@ -95,26 +92,25 @@
         }
         
         .btn:hover {
-            background: #00a651; /* Etwas dunkleres Grün */
+            background: #00a651;
             transform: translateY(-2px);
         }
         
         .btn-whatsapp {
-            background: #25D366; /* Standard WhatsApp Grün */
+            background: #25D366;
             color: white;
             display: flex;
             align-items: center;
             gap: 10px;
-            border-radius: 25px; /* Runderer Look */
+            border-radius: 25px;
         }
         
         .btn-whatsapp:hover {
             background: #128C7E;
         }
 
-        /* Hero Section - Neues Overlay-Verhalten */
+        /* Hero Section */
         #hero {
-            /* Hintergrundbild mit modernem Werkstatt-Motiv */
             background: linear-gradient(135deg, rgba(0,0,0,0.9), rgba(0,204,102,0.3)), url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
             height: 90vh;
             display: flex;
@@ -154,7 +150,7 @@
             letter-spacing: 1px;
         }
         
-        /* Leistungen Grid - Grüne Akzente */
+        /* Leistungen Grid */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -168,7 +164,7 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             text-align: center;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border-top: 5px solid var(--accent-color); /* Akzent nach oben verschoben */
+            border-top: 5px solid var(--accent-color);
         }
         
         .card:hover {
@@ -183,7 +179,7 @@
             text-transform: uppercase;
         }
         
-        /* Kontakt Section - Tiefe Schwarz-Grün-Kombi */
+        /* Kontakt Section */
         #contact {
             background: var(--primary-color);
             color: var(--pure-white);
@@ -199,7 +195,7 @@
             margin-bottom: 2.5rem;
         }
         
-        /* Footer - Mit kleinem Logo */
+        /* Footer */
         footer {
             background: #111;
             color: #888;
@@ -227,7 +223,7 @@
             color: var(--accent-color);
         }
 
-        /* Responsive Design - Logo Skalierung */
+        /* Responsive Design */
         @media (max-width: 768px) {
             #hero h1 { font-size: 2.8rem; }
             .header-flex { flex-direction: column; gap: 10px; padding: 1rem 0; }
@@ -241,7 +237,6 @@
 
     <header>
         <div class="container header-flex">
-            <!-- Dynamischer Logo-Container -->
             <a href="#" class="logo-container">
                 <img src="image_0.png" alt="Kevins Reifenservice Logo - Tireman Character" class="logo-img">
                 <span class="logo-text">Kevins Reifenservice</span>
@@ -255,7 +250,7 @@
     <section id="hero">
         <div class="container">
             <h1>Ihr Reifenwechsel im Saarland</h1>
-            <p>Professionell, sicher und digital buchbar. Ihr Experte in Völklingen für Demontage, Auswuchten und Radmontage.</p>
+            <p>Professionell, sicher und digital buchbar. Ihr Experte in Völklingen für den saisonalen Radwechsel und Reifenreparaturen.</p>
             <a href="#services" class="btn" style="margin-right: 15px;">Leistungen</a>
             <a href="https://wa.me/4915100000000" class="btn btn-whatsapp" target="_blank" style="margin-top: 15px; background: #25D366; color: white;">Jetzt Termin vereinbaren</a>
         </div>
@@ -266,15 +261,15 @@
         <div class="grid">
             <div class="card">
                 <h3>Saisonaler Radwechsel</h3>
-                <p>Fachgerechter und zügiger Wechsel von Sommer- und Winterrädern inklusive Überprüfung von Profiltiefe und Reifendruck für Ihre Sicherheit.</p>
+                <p>Fachgerechtes und zügiges Umstecken von Sommer- und Winterrädern, inklusive der sorgfältigen Überprüfung von Profiltiefe und Reifendruck.</p>
             </div>
             <div class="card">
-                <h3>Präzises Auswuchten</h3>
-                <p>Dynamisches Auswuchten mit modernen Maschinen für ein absolut ruhiges Fahrgefühl und zur Minimierung des Verschleißes an Fahrwerk und Reifen.</p>
+                <h3>Reifenreparatur</h3>
+                <p>Zuverlässige und professionelle Instandsetzung von beschädigten Reifen. Wir prüfen den Schaden und machen Ihren Reifen schnell wieder sicher für die Straße.</p>
             </div>
             <div class="card">
-                <h3>Reifenmontage</h3>
-                <p>Professionelles Abziehen der alten Reifen und Aufziehen der neuen Pneus auf die Felge. Höchste Sorgfalt für Material und Fahrzeug.</p>
+                <h3>Fahrzeugdiagnose</h3>
+                <p>Dank moderner Diagnosetechnik lesen wir den Fehlerspeicher Ihres Fahrzeugs aus und lokalisieren elektronische Störungen präzise und zuverlässig.</p>
             </div>
         </div>
     </section>
@@ -283,7 +278,7 @@
         <div class="container" style="max-width: 800px; margin: auto; text-align: center;">
             <h2 class="section-title">Über die Werkstatt</h2>
             <p style="font-size: 1.1rem; line-height: 1.8;">
-                Wir kombinieren handwerkliche Präzision mit modernster digitaler Verwaltung. Ausgestattet mit hochwertigem Werkstatt-Equipment, vom professionellen Drehmomentschlüssel bis zur computergesteuerten Diagnose, gewährleisten wir einen Service auf höchstem Niveau. 
+                Wir kombinieren handwerkliche Präzision mit modernster digitaler Verwaltung. Ausgestattet mit hochwertigem Werkstatt-Equipment, vom professionellen Drehmomentschlüssel bis zur computergesteuerten Systemdiagnose, gewährleisten wir einen Service auf höchstem Niveau. 
                 <br><br>
                 Unser innovatives Dispatch-System ermöglicht es Ihnen, Terminanfragen unkompliziert und in Echtzeit über WhatsApp abzuwickeln.
             </p>
@@ -306,7 +301,6 @@
 
     <footer>
         <div class="container">
-            <!-- Kleines Logo im Footer -->
             <img src="image_0.png" alt="Kevins Reifenservice Logo" class="footer-logo">
             <p>&copy; 2026 Kevins Reifenservice. Alle Rechte vorbehalten.</p>
             <div style="margin-top: 10px;">
